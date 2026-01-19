@@ -1,0 +1,55 @@
+{
+    "app": {
+        "name": "Nebula Console",
+        "env": "staging",
+        "version": "0.9.3",
+        "timezone": "Asia/Taipei"
+    },
+    "api": {
+        "baseUrl": "https://api.nebula.example.com",
+        "timeoutMs": 12000,
+        "retry": {
+            "enabled": true,
+            "maxAttempts": 2,
+            "backoffMs": 800
+        }
+    },
+    "auth": {
+        "provider": "keycloak",
+        "clientId": "nebula-frontend",
+        "silentRefresh": true,
+        "tokenRefreshBufferSec": 60
+    },
+    "features": {
+        "enableNewDashboard": true,
+        "enableExperimentalChat": false,
+        "useWebWorker": true,
+        "enableTelemetry": true
+    },
+    "ui": {
+        "theme": "dark",
+        "defaultLanguage": "zh-TW",
+        "dateFormat": "YYYY/MM/DD",
+        "pageSizeOptions": [
+            10,
+            20,
+            50
+        ]
+    },
+    "upload": {
+        "maxFileSizeMB": 20,
+        "allowedMimeTypes": [
+            "image/png",
+            "image/jpeg",
+            "application/pdf"
+        ],
+        "chunkSizeKB": 512
+    },
+    "logging": {
+        "level": "warn",
+        "remote": {
+            "enabled": true,
+            "endpoint": "https://log.nebula.example.com/collect"
+        }
+    }
+}
