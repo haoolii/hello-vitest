@@ -31,6 +31,19 @@ describe('useAuth', () => {
         expect(useAuth.getState().user).toEqual({ id: '1', name: 'John Doe', email: 'John Doe@gmail.com' });
     })
 
+
+    it('should login failed', async () => {
+        useAuth.setState({
+            isAuthenticated: false,
+            user: null
+        })
+
+        await useAuth.getState().login("John Doe@gmail.com", "");
+
+        expect(useAuth.getState().isAuthenticated).toBe(false);
+        expect(useAuth.getState().user).toBeNull();
+    })
+
     it('should logout successfully', () => {
         useAuth.setState({
             isAuthenticated: true,
