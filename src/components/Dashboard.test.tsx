@@ -53,8 +53,8 @@ describe('Dashboard Component - 練習測試', () => {
         render(<Dashboard />)
 
         // TODO: 驗證是否顯示「請先登入」
-        expect(screen.getByText(/請先登入/i)).toBeInTheDocument()
-        expect(screen.queryByText(/儀表板/i)).not.toBeInTheDocument()
+        expect(screen.getByText("請先登入")).toBeInTheDocument()
+        expect(screen.queryByText("儀表板")).not.toBeInTheDocument()
     })
 
     // ==========================================
@@ -268,7 +268,7 @@ describe('Dashboard Component - 練習測試', () => {
         render(<Dashboard />)
 
         // TODO: 找到「載入個人檔案」按鈕並點擊
-        const loadButton = screen.getByText(/載入個人檔案/i)
+        const loadButton = screen.getByText("載入個人檔案")
         await user.click(loadButton)
 
         // TODO: 驗證 fetchProfile 是否被呼叫，並且參數正確

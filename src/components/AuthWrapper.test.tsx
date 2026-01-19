@@ -70,7 +70,8 @@ describe('AuthWrapper', () => {
             </AuthWrapper>
         )
 
-        const loginButton = screen.getByText(/登入/i)
+        const loginButton = screen.getByText("登入 Login")
+        console.log('loginButtonloginButton', loginButton)
         await user.click(loginButton)
 
         expect(mockLogin).toHaveBeenCalledTimes(1)

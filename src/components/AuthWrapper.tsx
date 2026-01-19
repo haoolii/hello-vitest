@@ -1,4 +1,4 @@
-import { useEffect, ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useAuth } from '../hooks'
 
 interface AuthWrapperProps {
@@ -45,7 +45,10 @@ export function AuthWrapper({
                         <h2>需要登入</h2>
                         <p style={{ marginBottom: '20px' }}>請先登入以繼續使用</p>
                         <button
-                            onClick={() => login('demo@example.com', 'password')}
+                            onClick={() => {
+                                console.log('loginsss')
+                                login('demo@example.com', 'password')
+                            }}
                             style={{
                                 padding: '12px 24px',
                                 fontSize: '16px',

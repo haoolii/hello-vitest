@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { usePermissions } from '../hooks'
 
 interface PermissionWrapperProps {
@@ -28,10 +28,13 @@ export function PermissionWrapper({
             return permissions[key as keyof typeof permissions] === true
         })
 
+        if (checks.length === 0) return true
+
         if (requireAll) {
             // 需要所有權限
             return checks.every(check => check === true)
         } else {
+
             // 只需要其中一個權限
             return checks.some(check => check === true)
         }
